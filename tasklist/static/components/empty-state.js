@@ -27,10 +27,10 @@ const VARIANTS = {
  * @returns {HTMLDivElement} Element holding the illustration and its message.
  */
 export function createEmptyState({ variant, query = "" }) {
-  const spec = VARIANTS[variant];
-  if (spec === undefined) {
+  if (!Object.hasOwn(VARIANTS, variant)) {
     throw new RangeError(`Unknown empty state variant: ${String(variant)}`);
   }
+  const spec = VARIANTS[variant];
 
   const container = document.createElement("div");
   container.className = "empty-state";
