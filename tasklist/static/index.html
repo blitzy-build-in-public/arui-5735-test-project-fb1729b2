@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task List</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d4ed8'/%3E%3Cpath d='M4 5.5h8M4 8.5h8M4 11.5h5' stroke='%23ffffff' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Task List</h1>
+      <div class="controls">
+        <div id="search-bar" class="controls__search"></div>
+        <div id="sort-dropdown" class="controls__sort"></div>
+      </div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <section class="task-panel" aria-label="Tasks">
+        <div class="task-list__head" aria-hidden="true">
+          <span>Title</span>
+          <span>Description</span>
+          <span>Created</span>
+          <span>Due</span>
+          <span>Priority</span>
+          <span>Status</span>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+        <div id="list-message" class="list-message"></div>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

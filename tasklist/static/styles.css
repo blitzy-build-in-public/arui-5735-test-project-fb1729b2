@@ -1,0 +1,256 @@
+/* Task list view: plain layout for the controls and the task rows. */
+
+:root {
+  --color-page: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-text: #1c2733;
+  --color-muted: #5b6b7c;
+  --color-border: #d7dee6;
+  --color-accent: #1d4ed8;
+  --color-urgent: #b42318;
+  --color-high: #b54708;
+  --color-medium: #175cd3;
+  --color-low: #475467;
+  --color-done: #067647;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --radius: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: var(--space-5);
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 var(--space-4);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+/* Controls: search bar and sort dropdown */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.controls__search {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.controls__sort {
+  flex: 0 0 auto;
+}
+
+.search-bar__input,
+.sort-dropdown {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.search-bar__input {
+  width: 100%;
+}
+
+.sort-dropdown {
+  min-width: 15rem;
+}
+
+.search-bar__input:focus-visible,
+.sort-dropdown:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.result-count {
+  margin: 0 0 var(--space-3);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.result-count:empty {
+  display: none;
+}
+
+/* Task list */
+
+.task-panel {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.task-list__head,
+.task-row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1.2fr) minmax(16rem, 2fr) 7rem 7rem 6rem 7rem;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.task-list__head {
+  padding: 0 var(--space-2) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.task-list__head[hidden],
+.task-list[hidden] {
+  display: none;
+}
+
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-row {
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-row:last-child {
+  border-bottom: none;
+}
+
+.task-row__cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-row__title {
+  font-weight: 600;
+}
+
+.task-row__description {
+  color: var(--color-muted);
+}
+
+.task-row__created,
+.task-row__due {
+  font-variant-numeric: tabular-nums;
+}
+
+.task-row__priority,
+.task-row__status {
+  justify-self: start;
+  padding: 0.125rem var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.task-row__priority[data-priority="urgent"] {
+  color: var(--color-urgent);
+}
+
+.task-row__priority[data-priority="high"] {
+  color: var(--color-high);
+}
+
+.task-row__priority[data-priority="medium"] {
+  color: var(--color-medium);
+}
+
+.task-row__priority[data-priority="low"] {
+  color: var(--color-low);
+}
+
+.task-row__status {
+  color: var(--color-muted);
+}
+
+.task-row__status[data-status="todo"] {
+  color: var(--color-low);
+}
+
+.task-row__status[data-status="in_progress"] {
+  color: var(--color-medium);
+}
+
+.task-row__status[data-status="done"] {
+  color: var(--color-done);
+}
+
+/* List messages: empty state and fetch failures */
+
+.list-message:empty {
+  display: none;
+}
+
+.message {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.message--error {
+  border-color: var(--color-urgent);
+  color: var(--color-urgent);
+}
+
+/* Narrow viewports: one column per row, with the column name before its value */
+
+@media (max-width: 56rem) {
+  body {
+    padding: var(--space-4);
+  }
+
+  .task-list__head {
+    display: none;
+  }
+
+  .task-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding: var(--space-3) 0;
+  }
+
+  .task-row__cell::before {
+    content: attr(data-label) ": ";
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Empty state illustrations (added with the empty state component)
+   --------------------------------------------------------------------------- */
