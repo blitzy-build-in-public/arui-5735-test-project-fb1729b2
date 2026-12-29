@@ -1,5 +1,6 @@
 // Task list view: fetches tasks from the API and renders the rows.
 
+import { createEmptyState } from "./components/empty-state.js";
 import { createSearchBar } from "./components/search-bar.js";
 import { createSortDropdown } from "./components/sort-dropdown.js";
 
@@ -128,20 +129,23 @@ function renderTasks(tasks, total) {
 }
 
 /**
- * Render the message shown when the task list has no rows.
+ * Render the illustrated empty state shown when the task list has no rows.
+ *
+ * An active search that matched nothing gets its own illustration and names
+ * the search term; an empty task list gets the plain empty-list state.
  *
  * @param {HTMLElement} container Element that holds the empty state.
  * @param {{ query: string, total: number }} context The active search term,
  *   empty when no search is active, and the total count the server reported.
  */
 function renderEmptyState(container, context) {
-  const message = document.createElement("p");
-  message.className = "message";
-  message.textContent =
-    context.query === ""
-      ? "No tasks yet."
-      : `No tasks match "${context.query}".`;
-  container.append(message);
+  const searchActive = context.query !== "";
+  container.append(
+    createEmptyState({
+      variant: searchActive ? "no-search-results" : "no-tasks",
+      query: context.query,
+    })
+  );
 }
 
 /**
