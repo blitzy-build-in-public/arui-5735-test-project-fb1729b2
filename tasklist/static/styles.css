@@ -128,10 +128,13 @@ h1 {
   background: var(--color-surface);
 }
 
+/* The text columns shrink into the space the fixed ones leave, so the desktop
+   grid still fits down to the card breakpoint */
+
 .task-list__head,
 .task-row {
   display: grid;
-  grid-template-columns: minmax(12rem, 1.2fr) minmax(16rem, 2fr) 7rem 7rem 6rem 7rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) 7rem 7rem 6rem 7rem;
   gap: var(--space-3);
   align-items: start;
 }
