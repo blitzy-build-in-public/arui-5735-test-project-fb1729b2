@@ -19,7 +19,7 @@
       </div>
       <p id="result-count" class="result-count" aria-live="polite"></p>
       <section class="task-panel" aria-label="Tasks">
-        <div class="task-list__head" aria-hidden="true">
+        <div class="task-list__head">
           <span>Title</span>
           <span>Description</span>
           <span>Created</span>
@@ -27,8 +27,8 @@
           <span>Priority</span>
           <span>Status</span>
         </div>
-        <ul id="task-list" class="task-list"></ul>
-        <div id="list-message" class="list-message"></div>
+        <ul id="task-list" class="task-list" role="list"></ul>
+        <div id="list-message" class="list-message" role="status"></div>
       </section>
     </main>
     <script type="module" src="./app.js"></script>
