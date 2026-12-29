@@ -38,6 +38,16 @@ function buildQuery() {
 }
 
 /**
+ * Tell whether an item of the response's `items` array can be rendered.
+ *
+ * @param {unknown} value Item from the parsed response body.
+ * @returns {boolean} True when the item is a non-null plain object.
+ */
+function isTaskRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
  * Request the tasks for the current view state.
  *
  * A failure, a non-OK status and a malformed body are reported as an `error`
@@ -64,7 +74,12 @@ async function requestTasks() {
   } catch {
     return { error: "Could not read the task response from the server." };
   }
-  if (payload === null || !Array.isArray(payload.items)) {
+  if (
+    payload === null ||
+    typeof payload !== "object" ||
+    !Array.isArray(payload.items) ||
+    !payload.items.every(isTaskRecord)
+  ) {
     return { error: "Could not read the task response from the server." };
   }
   return { items: payload.items, total: readTotal(response, payload) };
@@ -123,7 +138,7 @@ function renderTasks(tasks, total) {
   elements.listHead.hidden = !hasRows;
   elements.listMessage.replaceChildren();
   if (!hasRows) {
-    renderEmptyState(elements.listMessage, { query: state.q, total });
+    renderEmptyState(elements.listMessage, { query: state.q });
   }
   elements.resultCount.textContent = formatCount(tasks.length, total);
 }
@@ -135,8 +150,8 @@ function renderTasks(tasks, total) {
  * the search term; an empty task list gets the plain empty-list state.
  *
  * @param {HTMLElement} container Element that holds the empty state.
- * @param {{ query: string, total: number }} context The active search term,
- *   empty when no search is active, and the total count the server reported.
+ * @param {{ query: string }} context The active search term, empty when no
+ *   search is active.
  */
 function renderEmptyState(container, context) {
   const searchActive = context.query !== "";
@@ -212,8 +227,12 @@ function createTaskRow(task) {
 /**
  * Build one labelled cell of a task row.
  *
+ * The column name is rendered visibly on narrow viewports from `data-label`,
+ * and exposed to assistive technology at every width by a visually hidden
+ * label span placed ahead of the value text.
+ *
  * @param {string} className Class selecting the cell's column and style.
- * @param {string} label Column name shown on narrow viewports.
+ * @param {string} label Column name for the cell.
  * @param {unknown} value Cell text; null or missing values render as "".
  * @returns {HTMLSpanElement} The cell element.
  */
@@ -221,7 +240,10 @@ function createCell(className, label, value) {
   const cell = document.createElement("span");
   cell.className = `task-row__cell ${className}`;
   cell.dataset.label = label;
-  cell.textContent = value ?? "";
+  const column = document.createElement("span");
+  column.className = "visually-hidden";
+  column.textContent = `${label}: `;
+  cell.append(column, document.createTextNode(String(value ?? "")));
   return cell;
 }
 
