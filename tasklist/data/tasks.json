@@ -1,0 +1,407 @@
+[
+  {
+    "id": 1,
+    "title": "Draft onboarding checklist for new hires",
+    "description": "Collect the accounts, tools and first-week reading a new teammate needs.",
+    "created_at": "2025-03-14",
+    "due_date": "2025-04-01",
+    "priority": "high",
+    "status": "todo"
+  },
+  {
+    "id": 2,
+    "title": "Review the quarterly cost forecast",
+    "description": "Line-by-line check of the budget spreadsheet with finance before the board meeting.",
+    "created_at": "2025-01-08",
+    "due_date": "2025-01-22",
+    "priority": "urgent",
+    "status": "in_progress"
+  },
+  {
+    "id": 3,
+    "title": "Update onboarding handbook links",
+    "description": "Replace outdated intranet links with the current handbook pages.",
+    "created_at": "2025-05-02",
+    "due_date": null,
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 4,
+    "title": "Plan sprint demo agenda",
+    "description": "Book the room and collect three demos from the team.",
+    "created_at": "2025-02-19",
+    "due_date": "2025-03-07",
+    "priority": "medium",
+    "status": "done"
+  },
+  {
+    "id": 5,
+    "title": "Migrate billing exports to the new warehouse",
+    "description": "Rewrite the nightly export job and backfill the last two quarters.",
+    "created_at": "2025-06-11",
+    "due_date": "2025-07-01",
+    "priority": "high",
+    "status": "in_progress"
+  },
+  {
+    "id": 6,
+    "title": "Tidy the shared component library",
+    "description": "Remove unused styles and document the remaining primitives.",
+    "created_at": "2025-01-27",
+    "due_date": null,
+    "priority": "low",
+    "status": "todo"
+  },
+  {
+    "id": 7,
+    "title": "Renew the office lease",
+    "description": "Confirm the renewal terms and the notice period with the landlord.",
+    "created_at": "2025-04-08",
+    "due_date": "2025-04-30",
+    "priority": "urgent",
+    "status": "todo"
+  },
+  {
+    "id": 8,
+    "title": "Write onboarding notes for contractors",
+    "description": "Summarise the access and invoicing steps for short-term contractors.",
+    "created_at": "2025-07-03",
+    "due_date": "2025-07-18",
+    "priority": "low",
+    "status": "done"
+  },
+  {
+    "id": 9,
+    "title": "Cut the release branch for 2.4",
+    "description": "Tag the branch and publish the release checklist.",
+    "created_at": "2025-02-03",
+    "due_date": "2025-02-14",
+    "priority": "high",
+    "status": "done"
+  },
+  {
+    "id": 10,
+    "title": "Refactor the search indexer",
+    "description": "Split the indexer into reader and writer stages for clarity.",
+    "created_at": "2025-08-21",
+    "due_date": "2025-09-05",
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 11,
+    "title": "Audit the marketing spend",
+    "description": "Reconcile each vendor invoice against the approved budget lines.",
+    "created_at": "2025-03-28",
+    "due_date": "2025-04-11",
+    "priority": "high",
+    "status": "in_progress"
+  },
+  {
+    "id": 12,
+    "title": "Set up status page alerts",
+    "description": "Route incident alerts to the on-call rotation.",
+    "created_at": "2025-05-16",
+    "due_date": null,
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 13,
+    "title": "Answer the accessibility questionnaire",
+    "description": "Fill in the customer's accessibility review and attach the audit summary.",
+    "created_at": "2025-01-15",
+    "due_date": "2025-01-29",
+    "priority": "low",
+    "status": "done"
+  },
+  {
+    "id": 14,
+    "title": "Prepare onboarding schedule for the design team",
+    "description": "Lay out the first two weeks of pairing sessions and reviews.",
+    "created_at": "2025-06-24",
+    "due_date": "2025-07-08",
+    "priority": "medium",
+    "status": "in_progress"
+  },
+  {
+    "id": 15,
+    "title": "Trim the test fixture set",
+    "description": "Drop fixtures no test references any more.",
+    "created_at": "2025-04-22",
+    "due_date": "2025-05-06",
+    "priority": "low",
+    "status": "done"
+  },
+  {
+    "id": 16,
+    "title": "Draft the incident review for the outage",
+    "description": "Timeline, contributing factors and follow-up actions.",
+    "created_at": "2025-09-09",
+    "due_date": "2025-09-19",
+    "priority": "urgent",
+    "status": "in_progress"
+  },
+  {
+    "id": 17,
+    "title": "Optimise the export query",
+    "description": "Add the missing index and re-measure the nightly run.",
+    "created_at": "2025-02-26",
+    "due_date": "2025-03-12",
+    "priority": "high",
+    "status": "todo"
+  },
+  {
+    "id": 18,
+    "title": "Collect spending requests from team leads",
+    "description": "Gather the next fiscal year budget requests into one sheet.",
+    "created_at": "2025-07-17",
+    "due_date": "2025-07-31",
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 19,
+    "title": "Replace the old avatar generator",
+    "description": "Serve initials avatars instead of the legacy image service.",
+    "created_at": "2025-03-05",
+    "due_date": null,
+    "priority": "low",
+    "status": "in_progress"
+  },
+  {
+    "id": 20,
+    "title": "Confirm the conference booth slot",
+    "description": "Sign the floor plan and send payment.",
+    "created_at": "2025-05-27",
+    "due_date": "2025-06-10",
+    "priority": "medium",
+    "status": "done"
+  },
+  {
+    "id": 21,
+    "title": "Document the deployment rollback",
+    "description": "Write down the rollback steps and who approves them.",
+    "created_at": "2025-08-01",
+    "due_date": "2025-08-15",
+    "priority": "high",
+    "status": "todo"
+  },
+  {
+    "id": 22,
+    "title": "Review onboarding feedback survey",
+    "description": "Read the latest responses and pull out the recurring themes.",
+    "created_at": "2025-04-15",
+    "due_date": "2025-04-28",
+    "priority": "low",
+    "status": "todo"
+  },
+  {
+    "id": 23,
+    "title": "Update the planner rollup formulas",
+    "description": "Fix the rollup columns the finance team flagged in the budget tracker.",
+    "created_at": "2025-01-31",
+    "due_date": "2025-02-12",
+    "priority": "medium",
+    "status": "in_progress"
+  },
+  {
+    "id": 24,
+    "title": "Reindex the product catalogue",
+    "description": "Run the full reindex and compare counts before and after.",
+    "created_at": "2025-09-24",
+    "due_date": null,
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 25,
+    "title": "Archive finished project workspaces",
+    "description": "Move workspaces idle for six months into the archive.",
+    "created_at": "2025-06-02",
+    "due_date": "2025-06-15",
+    "priority": "low",
+    "status": "done"
+  },
+  {
+    "id": 26,
+    "title": "Rewrite the setup guide for local runs",
+    "description": "Update the commands and drop the obsolete seed step.",
+    "created_at": "2025-02-11",
+    "due_date": "2025-06-15",
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 27,
+    "title": "Triage the support backlog",
+    "description": "Label and assign the unowned tickets from last week.",
+    "created_at": "2025-05-08",
+    "due_date": "2025-05-21",
+    "priority": "urgent",
+    "status": "in_progress"
+  },
+  {
+    "id": 28,
+    "title": "Draft the onboarding buddy guide",
+    "description": "Describe what a buddy covers in the first month.",
+    "created_at": "2025-08-14",
+    "due_date": "2025-08-28",
+    "priority": "low",
+    "status": "todo"
+  },
+  {
+    "id": 29,
+    "title": "Negotiate the analytics contract",
+    "description": "Compare vendor quotes against the current budget before renewal.",
+    "created_at": "2025-03-20",
+    "due_date": "2025-04-04",
+    "priority": "high",
+    "status": "todo"
+  },
+  {
+    "id": 30,
+    "title": "Fix the pagination off-by-one in reports",
+    "description": "The last row of each page repeats on the summary report.",
+    "created_at": "2025-07-09",
+    "due_date": null,
+    "priority": "high",
+    "status": "in_progress"
+  },
+  {
+    "id": 31,
+    "title": "Refresh the sample dataset",
+    "description": "Regenerate anonymised sample rows for demos.",
+    "created_at": "2025-01-20",
+    "due_date": "2025-02-03",
+    "priority": "low",
+    "status": "done"
+  },
+  {
+    "id": 32,
+    "title": "Schedule the security training",
+    "description": "Book two sessions and share the calendar invites.",
+    "created_at": "2025-06-17",
+    "due_date": "2025-07-04",
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 33,
+    "title": "Audit the on-call rota",
+    "description": "Check the rota covers every weekend of the quarter.",
+    "created_at": "2025-04-01",
+    "due_date": "2025-04-16",
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 34,
+    "title": "Consolidate the duplicate customer records",
+    "description": "Merge the duplicates flagged by the matching script.",
+    "created_at": "2025-09-02",
+    "due_date": "2025-09-16",
+    "priority": "urgent",
+    "status": "todo"
+  },
+  {
+    "id": 35,
+    "title": "Update the pricing page copy",
+    "description": "Align the plan descriptions with the new limits.",
+    "created_at": "2025-02-24",
+    "due_date": "2025-03-10",
+    "priority": "low",
+    "status": "done"
+  },
+  {
+    "id": 36,
+    "title": "Clear the stale dependency pins",
+    "description": "Bump or drop pins that no longer match the lock file.",
+    "created_at": "2025-08-08",
+    "due_date": null,
+    "priority": "medium",
+    "status": "in_progress"
+  },
+  {
+    "id": 37,
+    "title": "Prepare the onboarding folder permissions",
+    "description": "Grant the shared folder access the first-week checklist expects.",
+    "created_at": "2025-05-21",
+    "due_date": "2025-06-05",
+    "priority": "low",
+    "status": "todo"
+  },
+  {
+    "id": 38,
+    "title": "Track the offsite travel costs",
+    "description": "Log flights, hotel and venue costs against the travel budget in the shared sheet.",
+    "created_at": "2025-03-31",
+    "due_date": "2025-04-18",
+    "priority": "medium",
+    "status": "in_progress"
+  },
+  {
+    "id": 39,
+    "title": "Review the incident alert thresholds",
+    "description": "Raise noisy thresholds and silence the duplicate alerts.",
+    "created_at": "2025-07-24",
+    "due_date": "2025-08-07",
+    "priority": "high",
+    "status": "todo"
+  },
+  {
+    "id": 40,
+    "title": "Retire the legacy import endpoint",
+    "description": "Confirm no client calls it before removal.",
+    "created_at": "2025-04-28",
+    "due_date": "2025-05-14",
+    "priority": "high",
+    "status": "done"
+  },
+  {
+    "id": 41,
+    "title": "Write the data retention summary",
+    "description": "One page covering what is kept, for how long and why.",
+    "created_at": "2025-01-03",
+    "due_date": "2025-01-17",
+    "priority": "low",
+    "status": "done"
+  },
+  {
+    "id": 42,
+    "title": "Fix the timezone bug in reminders",
+    "description": "Store reminder times in UTC and render them locally.",
+    "created_at": "2025-09-15",
+    "due_date": "2025-09-29",
+    "priority": "urgent",
+    "status": "in_progress"
+  },
+  {
+    "id": 43,
+    "title": "Plan the onboarding session for partners",
+    "description": "Pick a date and share the agenda with partner leads.",
+    "created_at": "2025-06-30",
+    "due_date": "2025-07-14",
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 44,
+    "title": "Review the vendor contract renewal",
+    "description": "Check the renewal notice window and the price cap.",
+    "created_at": "2025-03-07",
+    "due_date": null,
+    "priority": "medium",
+    "status": "todo"
+  },
+  {
+    "id": 45,
+    "title": "Publish the postmortem follow-ups",
+    "description": "List the owners and due dates for each action.",
+    "created_at": "2025-08-29",
+    "due_date": "2025-09-12",
+    "priority": "low",
+    "status": "todo"
+  }
+]
