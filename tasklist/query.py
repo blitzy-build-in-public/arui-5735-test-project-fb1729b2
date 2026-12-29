@@ -116,21 +116,24 @@ def _parse_int(
     raw = params.get(name)
     if raw is None:
         return default
+    message = (
+        f"query parameter {name!r} must be an integer written as "
+        f"ASCII decimal digits"
+    )
+    if not (raw.isascii() and raw.isdigit()):
+        raise QueryError(message)
     try:
         value = int(raw)
     except ValueError:
-        raise QueryError(
-            f"query parameter {name!r} must be an integer, got {raw!r}"
-        ) from None
+        raise QueryError(message) from None
     if value < minimum or (maximum is not None and value > maximum):
         if maximum is None:
             raise QueryError(
-                f"query parameter {name!r} must be at least {minimum}, "
-                f"got {raw!r}"
+                f"query parameter {name!r} must be at least {minimum}"
             )
         raise QueryError(
             f"query parameter {name!r} must be between {minimum} and "
-            f"{maximum}, got {raw!r}"
+            f"{maximum}"
         )
     return value
 
@@ -144,7 +147,7 @@ def _parse_choice(
     if raw not in choices:
         allowed = ", ".join(choices)
         raise QueryError(
-            f"query parameter {name!r} must be one of {allowed}, got {raw!r}"
+            f"query parameter {name!r} must be one of {allowed}"
         )
     return raw
 

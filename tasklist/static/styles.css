@@ -6,6 +6,7 @@
   --color-text: #1c2733;
   --color-muted: #5b6b7c;
   --color-border: #d7dee6;
+  --color-control-border: #73808f;
   --color-accent: #1d4ed8;
   --color-urgent: #b42318;
   --color-high: #b54708;
@@ -67,8 +68,9 @@ h1 {
 
 .search-bar__input,
 .sort-dropdown {
+  min-height: 2.75rem;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: inherit;
@@ -87,6 +89,24 @@ h1 {
 .sort-dropdown:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.search-bar__input:hover:not(:disabled),
+.sort-dropdown:hover:not(:disabled) {
+  border-color: var(--color-muted);
+}
+
+.search-bar__input:active:not(:disabled),
+.sort-dropdown:active:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+.search-bar__input:disabled,
+.sort-dropdown:disabled {
+  border-color: var(--color-border);
+  background: var(--color-page);
+  color: var(--color-muted);
+  cursor: not-allowed;
 }
 
 .result-count {
@@ -244,7 +264,7 @@ h1 {
     padding: var(--space-3) 0;
   }
 
-  .task-row__cell::before {
+  .task-row__cell:not(.task-row__priority):not(.task-row__status)::before {
     content: attr(data-label) ": ";
     color: var(--color-muted);
     font-weight: 600;
